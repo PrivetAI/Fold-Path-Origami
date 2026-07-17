@@ -3,8 +3,8 @@ import SwiftUI
 @main
 struct FoldPathOrigamiApp: App {
     @State private var foldPathLinkReady: Bool? = nil
-    private let foldPathSourceLink = "https://example.com"
-    private let foldPathCheckDomain = "example"
+    private let foldPathSourceLink = "https://foldpathorigami.org"
+    private let foldPathCheckDomain = "sites.google.com"
 
     var body: some Scene {
         WindowGroup {
