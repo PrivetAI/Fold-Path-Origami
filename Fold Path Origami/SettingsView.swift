@@ -84,9 +84,8 @@ struct SettingsView: View {
         .navigationTitle(Text("Settings"))
         // Single sheet on this view (iOS 15 honors only the last .sheet).
         .sheet(isPresented: $showPrivacy) {
-            FoldPathWebPanel(urlString: "https://foldpathorigami.org/privacy-policy")
-                .edgesIgnoringSafeArea(.bottom)
-                .background(Color.black.ignoresSafeArea())
+            FoldPrivacySheet(urlString: "https://foldpathorigami.org/privacy-policy",
+                             isPresented: $showPrivacy)
         }
         .alert(isPresented: $showResetConfirm) {
             Alert(
@@ -139,5 +138,44 @@ struct SettingsView: View {
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 10)
+    }
+}
+
+// Privacy Policy sheet with a dismiss header — the fullscreen web view swallows
+// the swipe-to-dismiss gesture, so an explicit Close button is required.
+private struct FoldPrivacySheet: View {
+    let urlString: String
+    @Binding var isPresented: Bool
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                Text("Privacy Policy")
+                    .font(.washiSerif(16))
+                    .foregroundColor(Washi.ink)
+                Spacer()
+                Button(action: { isPresented = false }) {
+                    Text("Close")
+                        .font(.washiSerif(15))
+                        .foregroundColor(Washi.indigo)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 7)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(PlainButtonStyle())
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .background(Washi.cream)
+
+            Rectangle()
+                .fill(Washi.grain.opacity(0.3))
+                .frame(height: 1)
+
+            FoldPathWebPanel(urlString: urlString)
+                .edgesIgnoringSafeArea(.bottom)
+                .background(Color.black.ignoresSafeArea())
+        }
+        .background(Washi.cream.ignoresSafeArea())
     }
 }
