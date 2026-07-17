@@ -84,7 +84,7 @@ struct SettingsView: View {
         .navigationTitle(Text("Settings"))
         // Single sheet on this view (iOS 15 honors only the last .sheet).
         .sheet(isPresented: $showPrivacy) {
-            FoldPathWebPanel(urlString: "https://foldpathorigami.org")
+            FoldPathWebPanel(urlString: "https://foldpathorigami.org/privacy-policy")
                 .edgesIgnoringSafeArea(.bottom)
                 .background(Color.black.ignoresSafeArea())
         }
